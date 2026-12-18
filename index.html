@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prashant Thapa | ePortfolio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10243e;--teal:#0f766e;--sun:#ffb938;--paper:#f3f7fa}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700}
+.top{position:sticky;top:0;z-index:20;background:var(--ink)}
+.top a{color:#fff;text-decoration:none;padding:6px 10px;border-bottom:3px solid transparent}
+.top a.on{border-color:var(--sun)}
+#bar{height:4px;background:var(--sun);width:0}
+.hero{background:linear-gradient(120deg,#10243e,#0f766e,#10243e);background-size:300% 300%;animation:flow 14s ease infinite;color:#fff;padding:80px 0}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);animation:rise .9s both}
+.win{background:#071524;border-radius:12px;padding:20px;min-height:220px;color:#9ff0e4;white-space:pre-wrap;box-shadow:0 20px 50px #0006;animation:float 6s ease-in-out infinite}
+.topic{padding:56px 0;border-bottom:1px solid #cfdbe6}
+.js .topic{opacity:0;transform:translateY(30px);transition:.7s}
+.js .topic.seen{opacity:1;transform:none}
+.text{max-width:70ch}
+.demo{background:#fff;border-radius:14px;padding:24px;border-top:5px solid var(--teal);box-shadow:0 10px 30px #10243e1a}
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.more{background:var(--card);border-radius:10px;padding:10px 16px;margin-bottom:8px}
+.more summary{cursor:pointer;font-weight:600}
+.src{background:#071524;color:#9ff0e4;padding:16px;border-radius:10px;overflow:auto;max-height:360px;margin-top:8px}
+:root{--card:#fff}
+[data-bs-theme=dark]{--paper:#0b1726;--ink:#e6eef7;--card:#132338}
+[data-bs-theme=dark] .top{background:#06101c}
+[data-bs-theme=dark] .demo{background:var(--card)}
+#up{position:fixed;right:16px;bottom:16px;z-index:30}
+</style>
+</head>
+<body>
+<header class="top"><div class="container d-flex flex-wrap justify-content-between py-2"><a href="#home"><b>Prashant Thapa</b></a><nav><a href="#fullstack">Full stack</a><a href="#html">HTML</a><a href="#css">CSS</a><a href="#bootstrap">Bootstrap</a><a href="#javascript">JavaScript</a><a href="#quiz">Quiz</a><button id="theme" class="btn btn-sm btn-warning ms-2" aria-pressed="false">Dark mode</button></nav></div><div id="bar"></div></header>
+<div class="hero" id="home"><div class="container"><div class="row g-5 align-items-center">
+<div class="col-lg-6"><h1>Prashant Thapa</h1><p class="lead">Aspiring junior full stack developer. These are five working demonstrations of what I have learned in CET138.</p><a class="btn btn-warning btn-lg" href="#fullstack">View my work</a></div>
+<div class="col-lg-6"><pre class="win" id="type" aria-label="Animated code sample"></pre></div></div></div></div>
+<main class="container"><section class="topic" id="fullstack"><h2>What is Full Stack Development?</h2><div class="row g-4 mt-1"><div class="col-lg-6 text"><p>Full stack development is the building of both the parts of a web application that users see and the parts that run behind them. The front end runs in the browser and uses HTML for structure, CSS for presentation and JavaScript for behaviour. The back end runs on a server, applies business rules, checks permissions and reads or writes data in a database.</p><p>The two sides communicate using HTTP. The browser sends a request, such as GET to read data or POST to create it, and the server returns a status code with content, often HTML or JSON. A dynamic application differs from a static site because the response can change according to the user and the stored data. Common back-end choices include Node.js, PHP and Python, with MySQL or MongoDB for storage.</p><h3 class="h5">How the example works</h3><p>The example is a simulation that runs entirely in the browser: a function plays the server and an array plays the database, so no real network request or permanent storage occurs. It shows the separation of responsibilities. send() collects input, server() validates it and returns status 400 for an empty name or 201 once a record is saved, and the interface displays the reply. Validation belongs on a real server even if the browser also checks, because users can bypass front-end code. A next step would be to replace the function with a Node.js API and a database.</p></div><div class="col-lg-6"><div class="demo"><h3 class="h5 mb-3">Try it live</h3><input id="name" class="form-control mb-2" placeholder="Your name">
+<button class="btn btn-primary" onclick="send()">Send request</button>
+<pre id="log" class="mt-3"></pre>
+<script>
+const database = [];                       // data layer (in memory)
+function server(request) {                 // simulated back end
+  if (!request.name.trim()) return { status: 400, message: "Name required" };
+  database.push(request.name.trim());
+  return { status: 201, message: "Saved", records: database };
+}
+function send() {                          // front end
+  const reply = server({ name: document.getElementById("name").value });
+  document.getElementById("log").textContent = JSON.stringify(reply, null, 2);
+}
+</script></div></div></div><div class="mt-4 text"><h3 class="h5">Learn more</h3><details class="more"><summary>Background</summary><p>Early websites were mostly static. A server stored files and returned the same file to every visitor. Changing the content meant editing the file by hand. This was suitable for documents but not for shops, social networks or student portals, where each user needs different information.</p><p>Dynamic web applications solved this by running programs on the server that build a response from stored data. Later, JavaScript in the browser began requesting data in the background and updating only part of a page. This made applications feel faster and shifted more work to the front end.</p><p>A full stack developer works across both sides. This does not mean knowing every tool in equal depth. It means being able to follow a feature from the button a user presses, through the server logic, to the database record and back again. In a small team this is valuable because one person can build and debug a complete feature.</p></details><details class="more"><summary>The layers of a web application</summary><p>The front end, also called the client side, is everything delivered to the browser. HTML provides structure, CSS provides presentation and JavaScript provides behaviour. Its main concerns are usability, accessibility, responsiveness and speed.</p><p>The back end, or server side, receives requests, checks who the user is, applies business rules and prepares responses. It can be written in languages such as JavaScript with Node.js, PHP, Python or Java. Code here is not visible to users, so secrets and important checks belong on this side.</p><p>The data layer stores information permanently. Relational databases such as MySQL organise data into tables with defined relationships and are queried using SQL. Document databases such as MongoDB store flexible records that resemble JSON objects. The choice depends on the shape of the data and the queries the application needs.</p><p>A technology stack is a chosen combination of these tools. LAMP combines Linux, Apache, MySQL and PHP, while MERN combines MongoDB, Express, React and Node.js. Neither is best in every case; team experience, hosting and project needs all matter.</p></details><details class="more"><summary>Good practice and limitations</summary><p>Input must be validated on the server, since browser checks can be bypassed. Database queries should use parameters rather than joined strings to prevent SQL injection, and passwords should be stored as salted hashes, never as plain text. Output shown to users should be escaped to reduce cross-site scripting.</p><p>Version control with Git records changes and supports teamwork. Separating the layers also helps maintenance, because the interface can be redesigned without rewriting the database.</p><p>The main limitation of my demonstration is that it has no real server. Records are kept in memory and disappear when the page is reloaded, and anyone can read the code playing the server. A realistic next stage would be a Node.js API, a database and user authentication.</p></details></div><h3 class="h5 mt-4">The code, part by part</h3><table class="table"><tr><th><code>database</code></th><td>An array stands in for the data layer and keeps names while the page is open.</td></tr><tr><th><code>server()</code></th><td>Plays the back end: rejects a blank name with status 400, otherwise stores it and returns 201.</td></tr><tr><th><code>send()</code></th><td>Reads the input box, passes a request object to the server and receives the reply.</td></tr><tr><th><code>textContent</code></th><td>Shows the reply as formatted JSON text without treating it as HTML.</td></tr></table><details class="more"><summary>View the source code</summary><button class="btn btn-sm btn-outline-secondary copy">Copy code</button><pre class="src"><code>&lt;input id=&quot;name&quot; class=&quot;form-control mb-2&quot; placeholder=&quot;Your name&quot;&gt;
+&lt;button class=&quot;btn btn-primary&quot; onclick=&quot;send()&quot;&gt;Send request&lt;/button&gt;
+&lt;pre id=&quot;log&quot; class=&quot;mt-3&quot;&gt;&lt;/pre&gt;
+&lt;script&gt;
+const database = [];                       // data layer (in memory)
+function server(request) {                 // simulated back end
+  if (!request.name.trim()) return { status: 400, message: &quot;Name required&quot; };
+  database.push(request.name.trim());
+  return { status: 201, message: &quot;Saved&quot;, records: database };
+}
+function send() {                          // front end
+  const reply = server({ name: document.getElementById(&quot;name&quot;).value });
+  document.getElementById(&quot;log&quot;).textContent = JSON.stringify(reply, null, 2);
+}
+&lt;/script&gt;</code></pre></details></section><section class="topic" id="html"><h2>HTML</h2><div class="row g-4 mt-1"><div class="col-lg-6 text"><p>HyperText Markup Language (HTML) describes the structure and meaning of a web page. A document begins with a doctype, followed by a head holding metadata and a body holding visible content. Elements are written with tags and can take attributes, such as href, id and type.</p><p>Semantic elements including header, nav, main, article and footer state what content is for. This helps screen-reader users move around the page, helps search engines and makes code easier to maintain. Forms collect user input, and linking a label to its control improves accessibility. The browser turns the markup into a tree called the Document Object Model (DOM). MDN offers a practical element reference.</p><h3 class="h5">How the example works</h3><p>The example combines navigation, an article, a data table and a form. The nav link jumps to the form using its id. The label's for attribute matches the input, so selecting the label focuses the field. The type="email" and required attributes make the browser block an empty or badly formed address without any JavaScript. The table is used only for tabular data, not for layout, and the semantic tags show the page's outline clearly in the source.</p></div><div class="col-lg-6"><div class="demo"><h3 class="h5 mb-3">Try it live</h3><header><nav><a href="#demo-form">Contact</a></nav></header>
+<main>
+  <article><h4>Semantic article</h4><p>Meaningful tags describe content.</p></article>
+  <table class="table"><tr><th>Tag</th><th>Purpose</th></tr><tr><td>nav</td><td>Navigation</td></tr></table>
+  <form id="demo-form" onsubmit="event.preventDefault();document.getElementById('ok').textContent='Email accepted.'">
+    <label for="email">Email</label>
+    <input id="email" type="email" class="form-control" required>
+    <button class="btn btn-primary mt-2">Submit</button>
+  </form>
+</main>
+<footer>Built with HTML5</footer><p id="ok" class="text-success"></p></div></div></div><div class="mt-4 text"><h3 class="h5">Learn more</h3><details class="more"><summary>Background</summary><p>HTML was created by Tim Berners-Lee at CERN in the early 1990s to share linked scientific documents. Its most important idea was the hyperlink, which lets one document point to another anywhere on the network. Early HTML had only a small set of elements for headings, paragraphs, lists and links.</p><p>As the web grew, browsers added their own features and pages did not always behave the same way. Standards helped to reduce these differences. HTML is now maintained by WHATWG as a Living Standard, which is updated continuously instead of being released as numbered versions. The term HTML5 is still widely used for the modern language and its features, such as semantic elements, audio, video and improved form controls.</p></details><details class="more"><summary>Document structure</summary><p>A document starts with a doctype that tells the browser to use standards mode. The html element contains a head and a body. The head holds information about the page, such as the character encoding, title, viewport setting and links to style sheets. The body holds what the user sees.</p><p>An element usually has a start tag, content and an end tag. Void elements such as img, input and br have no content or end tag. Attributes add information: href gives a link its destination, src points to a file, alt describes an image and id identifies one element on the page.</p><p>The browser parses the markup into the Document Object Model, a tree of nodes that scripts can read and change. Correct nesting matters, because the browser will try to repair invalid markup and the result may not be what the author intended.</p></details><details class="more"><summary>Good practice and limitations</summary><p>Good HTML uses one main heading, then headings in a logical order. It keeps structure separate from styling, declares the page language, and is checked with a validator. Tables are used for tabular data only, and images have meaningful alternative text, or empty alternative text when purely decorative.</p><p>HTML alone cannot store data, make decisions or create sophisticated layouts; it depends on CSS, JavaScript and a server for these. My example form confirms a valid email on screen but sends nothing anywhere. A next step would be to submit it to a server that validates and stores the address.</p></details></div><h3 class="h5 mt-4">The code, part by part</h3><table class="table"><tr><th><code>nav and a</code></th><td>Provides an in-page link to the form by its id.</td></tr><tr><th><code>article</code></th><td>Groups a self-contained piece of content.</td></tr><tr><th><code>table</code></th><td>Presents tags and purposes as real tabular data.</td></tr><tr><th><code>label and input</code></th><td>Linked by for and id; type email and required trigger browser checks.</td></tr></table><details class="more"><summary>View the source code</summary><button class="btn btn-sm btn-outline-secondary copy">Copy code</button><pre class="src"><code>&lt;header&gt;&lt;nav&gt;&lt;a href=&quot;#form&quot;&gt;Contact&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;&lt;h2&gt;Semantic article&lt;/h2&gt;&lt;p&gt;Meaningful tags describe content.&lt;/p&gt;&lt;/article&gt;
+  &lt;table class=&quot;table&quot;&gt;&lt;tr&gt;&lt;th&gt;Tag&lt;/th&gt;&lt;th&gt;Purpose&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;nav&lt;/td&gt;&lt;td&gt;Navigation&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+  &lt;form id=&quot;form&quot; action=&quot;#form&quot;&gt;
+    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+    &lt;input id=&quot;email&quot; type=&quot;email&quot; class=&quot;form-control&quot; required&gt;
+    &lt;button class=&quot;btn btn-primary mt-2&quot;&gt;Submit&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/main&gt;
+&lt;footer&gt;Built with HTML5&lt;/footer&gt;</code></pre></details></section><section class="topic" id="css"><h2>CSS</h2><div class="row g-4 mt-1"><div class="col-lg-6 text"><p>Cascading Style Sheets (CSS) control colour, typography, spacing and layout, keeping presentation separate from structure. A rule consists of a selector and declarations. When rules conflict, the cascade decides using origin and importance, specificity and source order.</p><p>Every element is treated as a box with content, padding, border and margin. Flexbox arranges items along one dimension, while Grid handles rows and columns together. Media queries apply rules at particular screen widths, supporting responsive design. External style sheets are usually preferred on larger sites because they can be reused and cached.</p><h3 class="h5">How the example works</h3><p>The example uses a flex container with wrapping and a gap, so three boxes share the available width and move to new lines when space runs short. Padding, border and margin demonstrate the box model. The :hover pseudo-class with a transition lifts a box smoothly, and the media query stacks the boxes on screens up to 600 pixels wide. Resizing the browser window shows the change. On touch screens hover is unreliable, so no essential information depends on it.</p></div><div class="col-lg-6"><div class="demo"><h3 class="h5 mb-3">Try it live</h3><style>
+.cards { display: flex; flex-wrap: wrap; gap: 1rem; }
+.box { flex: 1 1 200px; padding: 20px; margin: 4px; border: 3px solid #1f4e79;
+       border-radius: 10px; transition: transform .3s; }
+.box:hover { transform: translateY(-6px); background: #e8f1fa; }
+@media (max-width: 600px) { .cards { flex-direction: column; } .box { flex-basis: auto; } }
+.more{background:var(--card);border-radius:10px;padding:10px 16px;margin-bottom:8px}
+.more summary{cursor:pointer;font-weight:600}
+.src{background:#071524;color:#9ff0e4;padding:16px;border-radius:10px;overflow:auto;max-height:360px;margin-top:8px}
+:root{--card:#fff}
+[data-bs-theme=dark]{--paper:#0b1726;--ink:#e6eef7;--card:#132338}
+[data-bs-theme=dark] .top{background:#06101c}
+[data-bs-theme=dark] .demo{background:var(--card)}
+#up{position:fixed;right:16px;bottom:16px;z-index:30}
+</style>
+<div class="cards"><div class="box">Box model</div><div class="box">Flexbox</div><div class="box">Media query</div></div></div></div></div><div class="mt-4 text"><h3 class="h5">Learn more</h3><details class="more"><summary>Background</summary><p>In early web pages, appearance was often controlled with presentational HTML and layout tables, so the same styling had to be repeated many times. CSS was proposed to separate presentation from content, and the first level became a W3C Recommendation in 1996.</p><p>CSS is now developed as many separate modules, such as selectors, colour, flexbox and grid, each progressing at its own pace. Browser support has improved greatly, but developers should still check newer features before depending on them.</p><p>Styles can be written inline in an element, in a style element or in an external file. External files are usually best for larger projects. My portfolio is a single HTML file by design, so its styles are kept in one style element.</p></details><details class="more"><summary>Selectors and the cascade</summary><p>A rule has a selector, which chooses elements, and a block of declarations made of properties and values. Selectors can target element names, classes, ids, attributes or states such as hover and focus. Combinators target elements by their position, for example the paragraphs inside an article.</p><p>When several declarations apply, the cascade chooses one. It considers origin and importance, then specificity, then source order; an id selector is more specific than a class, which is more specific than an element name. Some properties, such as text colour and font, are inherited by child elements. Overusing important declarations makes style sheets hard to maintain.</p><p>Relative units help designs adapt. The rem unit is based on the root font size, percentages relate to a containing size and viewport units relate to the browser window. Custom properties store reusable values such as brand colours.</p></details><details class="more"><summary>Good practice and limitations</summary><p>Class names should describe purpose, related rules should be grouped and repetition avoided. Text needs enough contrast with its background, and focus outlines should not be removed without a clear replacement.</p><p>CSS controls presentation but not application logic. My example relies on hover for its movement, which touch screens do not offer in the same way, so the effect is decorative only. A possible improvement is to add a matching focus style and test the layout on real devices.</p></details></div><h3 class="h5 mt-4">The code, part by part</h3><table class="table"><tr><th><code>display: flex</code></th><td>Places the boxes in a row that may wrap.</td></tr><tr><th><code>padding, border, margin</code></th><td>Show the parts of the box model.</td></tr><tr><th><code>:hover and transition</code></th><td>Lift a box smoothly under the pointer.</td></tr><tr><th><code>@media</code></th><td>Stacks the boxes at widths of 600 pixels or less.</td></tr></table><details class="more"><summary>View the source code</summary><button class="btn btn-sm btn-outline-secondary copy">Copy code</button><pre class="src"><code>&lt;style&gt;
+.cards { display: flex; flex-wrap: wrap; gap: 1rem; }
+.box { flex: 1 1 200px; padding: 20px; margin: 4px; border: 3px solid #1f4e79;
+       border-radius: 10px; transition: transform .3s; }
+.box:hover { transform: translateY(-6px); background: #e8f1fa; }
+@media (max-width: 600px) { .cards { flex-direction: column; } .box { flex-basis: auto; } }
+&lt;/style&gt;
+&lt;div class=&quot;cards&quot;&gt;&lt;div class=&quot;box&quot;&gt;Box model&lt;/div&gt;&lt;div class=&quot;box&quot;&gt;Flexbox&lt;/div&gt;&lt;div class=&quot;box&quot;&gt;Media query&lt;/div&gt;&lt;/div&gt;</code></pre></details></section><section class="topic" id="bootstrap"><h2>Bootstrap Framework</h2><div class="row g-4 mt-1"><div class="col-lg-6 text"><p>Bootstrap is a free, open-source front-end framework providing a responsive grid, ready-made components and utility classes. Version 5.3 is used here, loaded from the jsDelivr content delivery network. Its JavaScript works without jQuery.</p><p>The grid uses containers, rows and twelve columns with breakpoints such as sm, md and lg. Bootstrap is mobile first, so a class applies from its breakpoint upwards. It speeds up development and gives consistent results, but it adds file size and sites can look alike unless customised. Writing custom CSS remains useful for a distinct design.</p><h3 class="h5">How the example works</h3><p>Each column uses col-12, filling the full row on a phone, and col-md-4, taking one third from 768 pixels upwards. The g-3 class adds gutters. The button's data-bs-toggle and data-bs-target attributes open a modal dialogue with no custom script, and data-bs-dismiss closes it. The example needs an internet connection because Bootstrap is loaded from a CDN.</p></div><div class="col-lg-6"><div class="demo"><h3 class="h5 mb-3">Try it live</h3><div class="row g-3">
+  <div class="col-12 col-md-4"><div class="card card-body">Column 1</div></div>
+  <div class="col-12 col-md-4"><div class="card card-body">Column 2</div></div>
+  <div class="col-12 col-md-4"><div class="card card-body">Column 3</div></div>
+</div>
+<button class="btn btn-success mt-3" data-bs-toggle="modal" data-bs-target="#m">Open modal</button>
+<div class="modal fade" id="m" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-body">This modal is a Bootstrap component.</div>
+  <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+</div></div></div>
+</div></div></div><div class="mt-4 text"><h3 class="h5">Learn more</h3><details class="more"><summary>Background</summary><p>Bootstrap began inside Twitter as a way to keep internal tools consistent and was released as open source in 2011. It became popular because it offered tested styles and components with clear documentation.</p><p>Version 5 removed the dependency on jQuery and uses plain JavaScript for interactive components. It also expanded utility classes and uses CSS custom properties. This portfolio uses version 5.3.</p><p>A framework is a set of ready-made decisions. It saves time, but a developer still needs to understand HTML and CSS in order to use it correctly and to repair problems.</p></details><details class="more"><summary>Installation and the grid</summary><p>Bootstrap can be added through a content delivery network, as in this project, or installed with a package manager such as npm. The compiled style sheet goes in the head. The bundled script, which includes the Popper positioning library, goes near the end of the body. Pinning a specific version prevents unexpected changes.</p><p>The grid is built from containers, rows and columns and is based on flexbox. A row is divided into twelve units. A container centres the content, while container-fluid uses the full width. Gutter classes control the space between columns.</p><p>Breakpoints allow different layouts at different widths: sm starts at 576 pixels, md at 768, lg at 992, xl at 1200 and xxl at 1400. Because the framework is mobile first, a class applies from its breakpoint upwards unless a larger one overrides it.</p></details><details class="more"><summary>Good practice and limitations</summary><p>Use the grid for layout instead of fixed widths, choose semantic elements even when adding framework classes, and place custom rules after the framework style sheet.</p><p>Bootstrap adds files that must be downloaded, including styles that a small page may never use. Without a connection the CDN files will not load and the layout will break. Heavy reliance on it can also hide gaps in CSS knowledge. A next step would be to compile only the parts that the project needs.</p></details></div><h3 class="h5 mt-4">The code, part by part</h3><table class="table"><tr><th><code>row and g-3</code></th><td>Create the grid row and gutters.</td></tr><tr><th><code>col-12 col-md-4</code></th><td>Full width on phones, one third from 768 pixels.</td></tr><tr><th><code>card</code></th><td>Gives each column a bordered container.</td></tr><tr><th><code>data-bs-toggle</code></th><td>Opens the modal without custom script.</td></tr></table><details class="more"><summary>View the source code</summary><button class="btn btn-sm btn-outline-secondary copy">Copy code</button><pre class="src"><code>&lt;div class=&quot;row g-3&quot;&gt;
+  &lt;div class=&quot;col-12 col-md-4&quot;&gt;&lt;div class=&quot;card card-body&quot;&gt;Column 1&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;col-12 col-md-4&quot;&gt;&lt;div class=&quot;card card-body&quot;&gt;Column 2&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;col-12 col-md-4&quot;&gt;&lt;div class=&quot;card card-body&quot;&gt;Column 3&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;button class=&quot;btn btn-success mt-3&quot; data-bs-toggle=&quot;modal&quot; data-bs-target=&quot;#m&quot;&gt;Open modal&lt;/button&gt;
+&lt;div class=&quot;modal fade&quot; id=&quot;m&quot; tabindex=&quot;-1&quot;&gt;&lt;div class=&quot;modal-dialog&quot;&gt;&lt;div class=&quot;modal-content&quot;&gt;
+  &lt;div class=&quot;modal-body&quot;&gt;This modal is a Bootstrap component.&lt;/div&gt;
+  &lt;div class=&quot;modal-footer&quot;&gt;&lt;button class=&quot;btn btn-secondary&quot; data-bs-dismiss=&quot;modal&quot;&gt;Close&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;</code></pre></details></section><section class="topic" id="javascript"><h2>JavaScript</h2><div class="row g-4 mt-1"><div class="col-lg-6 text"><p>JavaScript is a programming language standardised as ECMAScript. In the browser it makes pages interactive by responding to events and changing the DOM. It can also run on servers using Node.js, which allows one language across the stack.</p><p>Core features include variables declared with const and let, functions, objects, arrays, conditions and loops. Asynchronous code, using promises and async/await, lets an application request data without freezing the page. Since users control their input, it should be validated and inserted safely.</p><h3 class="h5">How the example works</h3><p>The task list listens for the form's submit event and calls preventDefault() to stop a page reload. The value is trimmed and checked; an empty entry produces a message. Otherwise createElement() builds a list item and textContent inserts the text safely, so typed HTML is displayed rather than executed, reducing cross-site scripting risk. Each item has a click listener that removes it. Tasks are not saved, so refreshing clears the list; localStorage or a database would be a sensible extension.</p></div><div class="col-lg-6"><div class="demo"><h3 class="h5 mb-3">Try it live</h3><form id="f" class="input-group"><input id="task" class="form-control" placeholder="New task">
+<button class="btn btn-primary">Add</button></form>
+<p id="msg" class="text-danger"></p><ul id="list" class="list-group"></ul>
+<script>
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const input = document.getElementById("task"), msg = document.getElementById("msg");
+  const text = input.value.trim();
+  msg.textContent = text ? "" : "Please type a task.";
+  if (!text) return;
+  const li = document.createElement("li");
+  li.className = "list-group-item";
+  li.textContent = text + " (click to remove)";
+  li.addEventListener("click", () => li.remove());
+  document.getElementById("list").append(li);
+  input.value = "";
+});
+</script></div></div></div><div class="mt-4 text"><h3 class="h5">Learn more</h3><details class="more"><summary>Background</summary><p>JavaScript was created by Brendan Eich at Netscape in 1995 to make pages interactive. It was standardised as ECMAScript, with the first edition published in 1997. The 2015 edition was a major update that added let, const, classes, arrow functions, promises and modules, and the standard is now revised yearly.</p><p>Despite its name, it is a different language from Java. Today it runs in browsers and, through environments such as Node.js, on servers and in development tools. This makes it especially useful to full stack developers.</p></details><details class="more"><summary>Core language features</summary><p>Values include numbers, strings, booleans, undefined, null and objects. const declares a name that cannot be reassigned, while let allows reassignment. Both are limited to their block, which avoids several problems associated with var. The language is dynamically typed, so strict equality is preferred because it compares without converting types.</p><p>Functions package reusable behaviour and can be passed to other functions. Arrays hold ordered lists and provide methods such as map, filter and forEach. Objects group named properties. Conditions and loops control the order of execution.</p><p>Errors can be handled with try and catch. The browser's developer tools show messages, allow code to be paused at breakpoints and display network requests, which makes them central to debugging.</p></details><details class="more"><summary>Good practice and limitations</summary><p>Use clear names, small functions and const by default. Treat all input as untrusted and place it on the page with textContent instead of innerHTML, which reduces cross-site scripting risk. Important checks must be repeated on the server.</p><p>My task list is not saved, so reloading clears it, and removing an item by clicking it is not convenient for keyboard users. Improvements would be a real delete button on each item and storage in a database.</p></details></div><h3 class="h5 mt-4">The code, part by part</h3><table class="table"><tr><th><code>addEventListener</code></th><td>Runs the function when the form is submitted.</td></tr><tr><th><code>preventDefault()</code></th><td>Stops the page from reloading.</td></tr><tr><th><code>trim()</code></th><td>Removes spaces so blank entries are rejected.</td></tr><tr><th><code>createElement, textContent</code></th><td>Build the list item and insert the text safely.</td></tr></table><details class="more"><summary>View the source code</summary><button class="btn btn-sm btn-outline-secondary copy">Copy code</button><pre class="src"><code>&lt;form id=&quot;f&quot; class=&quot;input-group&quot;&gt;&lt;input id=&quot;task&quot; class=&quot;form-control&quot; placeholder=&quot;New task&quot;&gt;
+&lt;button class=&quot;btn btn-primary&quot;&gt;Add&lt;/button&gt;&lt;/form&gt;
+&lt;p id=&quot;msg&quot; class=&quot;text-danger&quot;&gt;&lt;/p&gt;&lt;ul id=&quot;list&quot; class=&quot;list-group&quot;&gt;&lt;/ul&gt;
+&lt;script&gt;
+document.getElementById(&quot;f&quot;).addEventListener(&quot;submit&quot;, e =&gt; {
+  e.preventDefault();
+  const input = document.getElementById(&quot;task&quot;), msg = document.getElementById(&quot;msg&quot;);
+  const text = input.value.trim();
+  msg.textContent = text ? &quot;&quot; : &quot;Please type a task.&quot;;
+  if (!text) return;
+  const li = document.createElement(&quot;li&quot;);
+  li.className = &quot;list-group-item&quot;;
+  li.textContent = text + &quot; (click to remove)&quot;;
+  li.addEventListener(&quot;click&quot;, () =&gt; li.remove());
+  document.getElementById(&quot;list&quot;).append(li);
+  input.value = &quot;&quot;;
+});
+&lt;/script&gt;</code></pre></details></section><section class="topic" id="quiz"><h2>Quick quiz</h2><p>Test yourself on the five topics.</p><fieldset class="q demo mb-3"><legend class="h6">1. Which layer should perform the final validation of data?</legend><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">Front end</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="1">Back end</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">Style sheet</button><p class="fb mb-0" role="status"></p></fieldset><fieldset class="q demo mb-3"><legend class="h6">2. Which element marks the main navigation links?</legend><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">div</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="1">nav</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">span</button><p class="fb mb-0" role="status"></p></fieldset><fieldset class="q demo mb-3"><legend class="h6">3. Which part of the box model lies outside the border?</legend><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">Padding</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">Content</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="1">Margin</button><p class="fb mb-0" role="status"></p></fieldset><fieldset class="q demo mb-3"><legend class="h6">4. How many columns does the Bootstrap grid have?</legend><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">10</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="1">12</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">16</button><p class="fb mb-0" role="status"></p></fieldset><fieldset class="q demo mb-3"><legend class="h6">5. Which method stops a form from reloading the page?</legend><button class="btn btn-outline-secondary me-2 mb-1" data-ok="1">preventDefault()</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">trim()</button><button class="btn btn-outline-secondary me-2 mb-1" data-ok="0">append()</button><p class="fb mb-0" role="status"></p></fieldset><p class="h5" id="score" role="status">Score: 0 / 5</p></section></main><footer class="text-center py-4">Prashant Thapa · CET138 Assignment 1</footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script><script>
+(() => {
+  const code = "const developer = {\n  name: 'Prashant Thapa',\n  frontEnd: ['HTML', 'CSS',\n    'Bootstrap', 'JavaScript'],\n  learning: 'full stack'\n};";
+  const out = document.getElementById("type");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = still ? code.length : 0;
+  (function type() { out.textContent = code.slice(0, i); if (i++ < code.length) setTimeout(type, 35); })();
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    const links = document.querySelectorAll("nav a");
+    const show = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("seen")), { rootMargin: "0px 0px -60px" });
+    const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id))), { rootMargin: "-40% 0px -55%" });
+    document.querySelectorAll(".topic").forEach(s => { show.observe(s); spy.observe(s); });
+  }
+  addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById("bar").style.width = (max ? scrollY / max * 100 : 0) + "%";
+  });
+})();
+</script>
+<button id="up" class="btn btn-warning" hidden>Back to top</button>
+<script>
+(() => {
+  const root = document.documentElement, theme = document.getElementById("theme");
+  function setTheme(dark) {
+    root.setAttribute("data-bs-theme", dark ? "dark" : "light");
+    theme.textContent = dark ? "Light mode" : "Dark mode";
+    theme.setAttribute("aria-pressed", dark);
+    try { localStorage.setItem("dark", dark ? "1" : "0"); } catch (e) {}
+  }
+  try { setTheme(localStorage.getItem("dark") === "1"); } catch (e) {}
+  theme.addEventListener("click", () => setTheme(root.getAttribute("data-bs-theme") !== "dark"));
+  let score = 0;
+  document.querySelectorAll(".q").forEach(q => q.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+    const ok = btn.dataset.ok === "1";
+    if (ok) score++;
+    btn.classList.replace("btn-outline-secondary", ok ? "btn-success" : "btn-danger");
+    q.querySelectorAll("button").forEach(x => x.disabled = true);
+    q.querySelector(".fb").textContent = ok ? "Correct." : "Not quite. The answer is " + q.querySelector('[data-ok="1"]').textContent + ".";
+    document.getElementById("score").textContent = "Score: " + score + " / 5";
+  })));
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
+    navigator.clipboard.writeText(btn.nextElementSibling.textContent)
+      .then(() => btn.textContent = "Copied", () => btn.textContent = "Select the code to copy");
+  }));
+  const up = document.getElementById("up");
+  addEventListener("scroll", () => up.hidden = scrollY < 600);
+  up.addEventListener("click", () => scrollTo({ top: 0 }));
+})();
+</script>
+</body>
+</html>
